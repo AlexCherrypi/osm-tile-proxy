@@ -1,0 +1,32 @@
+name: Deploy to FTP
+concurrency: 
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+run-name: ${{ github.actor }} triggered deployment to FTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Upload to FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/example/**
+            **/README.md
+            **/LICENSE
+            **/composer.json
