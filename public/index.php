@@ -1,7 +1,4 @@
 <?php
-// DEBUG - remove later
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
 require_once(__DIR__ . '/../src/TileProxy.php');
 require_once(__DIR__ . '/../src/MapStyle.php');
@@ -16,5 +13,5 @@ $style_osm->setMirrors(array("http://a.tile.openstreetmap.org", "http://b.tile.o
 $tileproxy = new \com\augmentedlogic\osmtileproxy\TileProxy();
 $tileproxy->addStyle($style_osm);
 $tileproxy->setRefresh(5);
-$tileproxy->setLogLevel(\com\augmentedlogic\osmtileproxy\TileProxy::LOGLEVEL_DEBUG);
+$tileproxy->setLogLevel(\com\augmentedlogic\osmtileproxy\TileProxy::LOGLEVEL_OFF);
 $tileproxy->handle();
