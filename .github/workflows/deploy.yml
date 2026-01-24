@@ -7,7 +7,7 @@ run-name: ${{ github.actor }} triggered deployment to FTP
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
