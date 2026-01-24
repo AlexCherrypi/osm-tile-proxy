@@ -21,6 +21,14 @@ echo "Cache dir writable: " . (is_writable($cacheDir) ? 'YES' : 'NO') . "\n";
 echo "Log dir exists: " . (is_dir($logDir) ? 'YES' : 'NO') . "\n";
 echo "Log dir writable: " . (is_writable($logDir) ? 'YES' : 'NO') . "\n\n";
 
+echo "=== Request Info ===\n";
+echo "REQUEST_URI: " . $_SERVER['REQUEST_URI'] . "\n";
+$path_only = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+echo "Path only: " . $path_only . "\n";
+$parts = explode("/", $path_only);
+array_shift($parts);
+echo "Parts: " . print_r($parts, true) . "\n";
+
 echo "=== Test URL fetch ===\n";
 $testUrl = "http://a.tile.openstreetmap.org/0/0/0.png";
 $ch = curl_init($testUrl);
