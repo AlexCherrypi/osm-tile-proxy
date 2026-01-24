@@ -15,5 +15,6 @@ $style_osm->setMirrors(array("http://a.tile.openstreetmap.org", "http://b.tile.o
 
 $tileproxy = new \com\augmentedlogic\osmtileproxy\TileProxy();
 $tileproxy->addStyle($style_osm);
+$tileproxy->setRefresh(5);
 $tileproxy->setLogLevel(\com\augmentedlogic\osmtileproxy\TileProxy::LOGLEVEL_DEBUG);
 $tileproxy->handle();
