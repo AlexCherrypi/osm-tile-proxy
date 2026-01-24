@@ -37,8 +37,8 @@ class TileProxy
 
     private $user_agent = "Mozilla/5.0 (X11; Linux i586; rv:31.0) Gecko/20100101 Firefox/74.0";
 
-    private $option_storage_dir = "../cache/";
-    private $option_log_dir = "../log/";
+    private $option_storage_dir = "../cache";
+    private $option_log_dir = "../log";
     private $option_loglevel = 0;
     private $option_ttl = 86400; // default browser expiry time
     private $option_refresh = null; // refresh after n days, null = ignored
@@ -140,14 +140,22 @@ class TileProxy
         curl_setopt($ch, CURLOPT_FILE, $fp);
         curl_setopt($ch, CURLOPT_HEADER, 0);
         curl_setopt($ch, CURLOPT_USERAGENT, $this->user_agent);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_exec($ch);
+        $curlError = curl_errno($ch);
+        $curlErrorMsg = curl_error($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
         fflush($fp);
         fclose($fp);
 
         // check if image downloaded successfully
-        if (curl_errno($ch) !== 0) {
-            throw new RuntimeException(curl_error($ch));
+        if ($curlError !== 0) {
+            throw new RuntimeException($curlErrorMsg);
+        } elseif ($httpCode !== 200) {
+            $content = @file_get_contents($save_to);
+            @unlink($save_to);
+            throw new RuntimeException("HTTP $httpCode: $content");
         } elseif ($this->is_valid_image($save_to, $current_style)) {
 
             if($current_style->getImageChecktype() !== MapStyle::IMAGE_FORMAT_PNG) {
