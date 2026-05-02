@@ -1,0 +1,13 @@
+RewriteEngine on
+
+# Block requests without valid referer (allow empty referer for direct API calls)
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(.*\.)?lammers-krueger\.de [NC]
+RewriteCond %{HTTP_REFERER} !^https?://localhost [NC]
+RewriteCond %{HTTP_REFERER} !^https?://127\.0\.0\.1 [NC]
+RewriteRule .* - [F,L]
+
+# Route all requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule . /index.php [L]
