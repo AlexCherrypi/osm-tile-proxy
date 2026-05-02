@@ -44,6 +44,7 @@ class TileProxy
     private $option_refresh = null; // refresh after n days, null = ignored
 
     private $allow_referrer = null;
+    private $outgoing_referrer = null;
     /**
      * @var MapStyle[]
      */
@@ -89,6 +90,11 @@ class TileProxy
     public function setReferrer(?string $referrer = null): void
     {
         $this->allow_referrer = $referrer;
+    }
+
+    public function setOutgoingReferrer(?string $referrer = null): void
+    {
+        $this->outgoing_referrer = $referrer;
     }
 
     public function setLogLevel(int $loglevel): void
@@ -141,6 +147,10 @@ class TileProxy
         curl_setopt($ch, CURLOPT_HEADER, 0);
         curl_setopt($ch, CURLOPT_USERAGENT, $this->user_agent);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        $referer = !empty($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : $this->outgoing_referrer;
+        if (!empty($referer)) {
+            curl_setopt($ch, CURLOPT_REFERER, $referer);
+        }
         curl_exec($ch);
         $curlError = curl_errno($ch);
         $curlErrorMsg = curl_error($ch);
