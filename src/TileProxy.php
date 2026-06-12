@@ -297,7 +297,7 @@ class TileProxy
                     // check if refresh is needed
                     // if no refresh is set, we can skip this operation
                     if (!is_null($this->option_refresh)) {
-                        if (filemtime($check_file) > time() - (86400 * $this->option_refresh)) {
+                        if (filemtime($check_file) < time() - (86400 * $this->option_refresh)) {
                             $this->log("refresh needed.", self::LOGLEVEL_DEBUG);
                             $this->fetchTile($current_style, $target_file, $target_dir, $check_file);
                         } else {
